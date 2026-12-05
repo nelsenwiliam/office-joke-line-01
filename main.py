@@ -25,6 +25,13 @@ MAX_CHARS = 199
 
 
 def main() -> None:
+    """Validate the line, then write it verbatim to entry.txt.
+
+    The checks (non-empty, within the 199-character limit, exactly
+    one line, exactly one sentence) exist so a bad line fails loudly
+    here instead of silently submitting a file the grader would
+    reject.
+    """
     line = LINE.strip()
     if not line:
         raise SystemExit("entry line is empty")
@@ -33,7 +40,10 @@ def main() -> None:
             "entry line is %d characters, over the %d limit"
             % (len(line), MAX_CHARS)
         )
-    if "\n" in line:
+    if "\n" in line or "\r" in line:
+        # A carriage return would split the line just as a newline
+        # would, so it is rejected for the same reason: the grader
+        # reads exactly one line from entry.txt.
         raise SystemExit("entry must be a single line")
     if line.count(".") != 1 or not line.endswith("."):
         raise SystemExit("entry must be exactly one sentence")
